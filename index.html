@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Клуб Премиальных Гостей</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Times New Roman', serif; }
+        body { background-color: #3d2314; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card-container { background-color: #fcf7f0; max-width: 400px; width: 100%; padding: 30px 20px 25px; border-radius: 20px; border: 3px solid #d4af37; box-shadow: 0 10px 30px rgba(0,0,0,0.7); text-align: center; }
+        .logo { color: #d4af37; font-size: 28px; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid #3d2314; display: inline-block; padding-bottom: 5px; }
+        h2 { color: #3d2314; margin-bottom: 20px; font-weight: normal; font-size: 18px; letter-spacing: 1px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; color: #3d2314; font-size: 14px; margin-bottom: 8px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #8b6b4b; border-radius: 8px; background-color: #fff; font-size: 16px; outline: none; }
+        .form-group input:focus { border-color: #d4af37; box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+        #passwordInput { padding-right: 45px !important; }
+        .btn-submit { width: 100%; padding: 12px; background-color: #3d2314; color: #d4af37; border: 2px solid #d4af37; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-submit:active { background-color: #d4af37; color: #3d2314; }
+        #error-message { color: #a52a2a; font-size: 14px; margin-top: 15px; display: none; font-weight: bold; }
+        #auth-content { display: none; text-align: left; color: #3d2314; }
+        #auth-content h1 { font-size: 22px; text-align: center; color: #d4af37; margin-bottom: 15px; border-bottom: 2px solid #3d2314; padding-bottom: 10px; }
+        #auth-content .oc-info { line-height: 1.6; font-size: 15px; }
+        #auth-content .oc-info strong { color: #8b4513; }
+        .unknown-text { color: #a52a2a; letter-spacing: 1px; }
+        .renewal-warning { margin-top: 20px; padding: 15px; background-color: #fbf4e6; border: 1px solid #d4af37; border-radius: 10px; text-align: center; font-size: 13px; color: #4a2c1d; }
+        .renewal-warning strong { color: #8b0000; display: block; margin-bottom: 5px; font-size: 14px; }
+        .renewal-warning .action-text { margin-top: 8px; font-style: italic; color: #8b0000; }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- 登录区域 -->
+        <div id="login-form">
+            <div class="logo">В</div>
+            <h2>КЛУБ ПРЕМИАЛЬНЫХ ГОСТЕЙ</h2>
+            
+            <div class="form-group">
+                <label>НОМЕР КАРТЫ</label>
+                <input type="text" id="cardNumberInput" placeholder="Пример: 00010826" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label>ПАРОЛЬ</label>
+                <div style="position: relative;">
+                    <input type="password" id="passwordInput" placeholder="Введите пароль">
+                    <span id="togglePassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                        <svg id="eyeClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d2314" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        <svg id="eyeOpened" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d2314" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </span>
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="verifyAccess()">ВОЙТИ</button>
+            <div id="error-message">🚫 ОШИБКА: Неверный номер карты или пароль</div>
+        </div>
+
+        <!-- 验证成功后的内容 -->
+        <div id="auth-content">
+            <h1>ДОБРО ПОЖАЛОВАТЬ!</h1>
+            <div class="oc-info">
+                <p><strong>Статус:</strong> Премиальный гость</p>
+                <hr style="margin: 10px 0; border: 0; border-top: 1px solid #d4af37;">
+                <p><strong>Имя:</strong> <span class="unknown-text">[НЕИЗВЕСТНО]</span></p>
+                <p>Ваши привилегии:</p>
+                <ul style="list-style-type: square; padding-left: 20px; margin-top: 5px;">
+                    <li>Доступ к эксклюзивным тортам</li>
+                    <li>Приглашение на закрытые дегустации</li>
+                    <li>Персональный сервис и начисление бонусов</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic;">"— Я всегда жду вас в своей мастерской."</p>
+            </div>
+
+            <div class="renewal-warning">
+                <strong>Уведомление о статусе</strong>
+                Уважаемый гость, длительное отсутствие активности зафиксировано.<br><br>
+                Во избежание аннулирования вашего премиального статуса, пожалуйста, свяжитесь с нами для продления членства.<br>
+                <span class="action-text">В противном случае ваши привилегии будут утрачены.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ⚠️ 在这里设置你的【卡号】和【密码】
+        // ==========================================
+        const validCardNumber = "00010826"; 
+        const validPassword = "qin0a";  // ✨ 密码已经帮你改成 qin0a 了
+        // ==========================================
+
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('passwordInput');
+        const eyeClosed = document.getElementById('eyeClosed');
+        const eyeOpened = document.getElementById('eyeOpened');
+
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            if (type === 'password') {
+                eyeClosed.style.display = 'block';
+                eyeOpened.style.display = 'none';
+            } else {
+                eyeClosed.style.display = 'none';
+                eyeOpened.style.display = 'block';
+            }
+        });
+
+        function verifyAccess() {
+            let userCard = document.getElementById("cardNumberInput").value.trim();
+            let userPass = document.getElementById("passwordInput").value.trim();
+            let errorMsg = document.getElementById("error-message");
+
+            if (userCard === validCardNumber && userPass === validPassword) {
+                document.getElementById("login-form").style.display = "none";
+                document.getElementById("auth-content").style.display = "block";
+                errorMsg.style.display = "none";
+            } else {
+                errorMsg.style.display = "block";
+                setTimeout(() => { errorMsg.style.display = "none"; }, 3000);
+            }
+        }
+
+        document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") { verifyAccess(); }
+        });
+        document.getElementById("cardNumberInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") { verifyAccess(); }
+        });
+    </script>
+</body>
+</html>
